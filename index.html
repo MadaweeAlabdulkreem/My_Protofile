@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Madawee Alabdulkreem — AI &amp; Computer Vision Portfolio</title>
+<meta name="description" content="Portfolio of Madawee Alabdulkreem — AI, Computer Vision, NLP and Deep Learning projects." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+      <circle cx="23" cy="23" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="126" stroke-dashoffset="126" class="loader__ring"/>
+      <circle cx="23" cy="10" r="2.6" fill="currentColor" class="loader__node"/>
+    </svg>
+  </div>
+  <span class="loader__text">loading network<span class="dots"><span>.</span><span>.</span><span>.</span></span></span>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="progress-bar" id="progressBar" role="presentation"></div>
+
+<!-- ============ SVG ICON SPRITE (hidden) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+  <symbol id="icon-drone" viewBox="0 0 64 64">
+    <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="52" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="12" cy="52" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="52" cy="52" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="17" y1="17" x2="27" y2="27" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="47" y1="17" x2="37" y2="27" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="17" y1="47" x2="27" y2="37" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="47" y1="47" x2="37" y2="37" stroke="currentColor" stroke-width="2.2"/>
+    <rect x="24" y="27" width="16" height="10" rx="3" fill="currentColor"/>
+    <rect x="29" y="20" width="6" height="7" rx="1.5" fill="currentColor" opacity=".6"/>
+  </symbol>
+
+  <symbol id="icon-arabic" viewBox="0 0 64 64">
+    <rect x="14" y="8" width="36" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="21" y1="20" x2="43" y2="20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="21" y1="28" x2="43" y2="28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <line x1="21" y1="36" x2="37" y2="36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <path d="M21 46c2-3 5-3 7 0s5 3 7 0 5-3 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-neighborhood" viewBox="0 0 64 64">
+    <path d="M10 30 L20 20 L30 30 V48 H10 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M28 34 L40 22 L52 34 V48 H28 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="40" cy="30" r="2" fill="currentColor"/>
+    <path d="M34 48 v-8 a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M2 48 h60" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M40 15 a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  </symbol>
+
+  <symbol id="icon-medical" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="2" opacity=".55" stroke-dasharray="3 3"/>
+    <circle cx="26" cy="27" r="3" fill="currentColor" opacity=".8"/>
+    <circle cx="37" cy="24" r="2" fill="currentColor" opacity=".5"/>
+    <circle cx="38" cy="37" r="2.4" fill="currentColor" opacity=".65"/>
+    <path d="M32 10 v6M32 48v6M10 32h6M48 32h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-blackboard" viewBox="0 0 64 64">
+    <rect x="8" y="12" width="48" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M16 22 h20 M16 29 h26 M16 36 h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    <rect x="26" y="46" width="12" height="4" rx="1.5" fill="currentColor" opacity=".8"/>
+    <rect x="22" y="50" width="20" height="3" rx="1.5" fill="currentColor" opacity=".5"/>
+  </symbol>
+
+  <symbol id="icon-platform" viewBox="0 0 64 64">
+    <rect x="9" y="14" width="46" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <circle cx="20" cy="29" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M30 25 h16M30 31 h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    <path d="M16 50 h32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M26 44 l-4 6M38 44l4 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-autoencoder" viewBox="0 0 64 64">
+    <circle cx="10" cy="20" r="2.6" fill="currentColor"/>
+    <circle cx="10" cy="32" r="2.6" fill="currentColor"/>
+    <circle cx="10" cy="44" r="2.6" fill="currentColor"/>
+    <circle cx="26" cy="26" r="2.6" fill="currentColor" opacity=".8"/>
+    <circle cx="26" cy="38" r="2.6" fill="currentColor" opacity=".8"/>
+    <circle cx="38" cy="32" r="3" fill="currentColor"/>
+    <circle cx="50" cy="26" r="2.6" fill="currentColor" opacity=".8"/>
+    <circle cx="50" cy="38" r="2.6" fill="currentColor" opacity=".8"/>
+    <circle cx="54" cy="20" r="2" fill="currentColor" opacity=".6"/>
+    <circle cx="54" cy="44" r="2" fill="currentColor" opacity=".6"/>
+    <g stroke="currentColor" stroke-width="1.4" opacity=".55">
+      <path d="M10 20 26 26M10 32 26 26M10 32 26 38M10 44 26 38"/>
+      <path d="M26 26 38 32M26 38 38 32"/>
+      <path d="M38 32 50 26M38 32 50 38"/>
+      <path d="M50 26 54 20M50 26 54 44M50 38 54 44M50 38 54 20"/>
+    </g>
+  </symbol>
+
+  <symbol id="icon-figma" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M8 24a4 4 0 0 0 4-4v-4H8a4 4 0 1 0 0 8Z"/>
+    <path fill="currentColor" d="M4 12a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4Z" opacity=".75"/>
+    <path fill="currentColor" d="M4 4a4 4 0 0 1 4-4h4v8H8a4 4 0 0 1-4-4Z" opacity=".55"/>
+    <path fill="currentColor" d="M12 0h4a4 4 0 1 1 0 8h-4V0Z" opacity=".9"/>
+    <circle cx="16" cy="12" r="4" fill="currentColor" opacity=".7"/>
+  </symbol>
+
+  <symbol id="icon-github" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.28 5.68.42.36.78 1.08.78 2.18v3.23c0 .3.2.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/>
+  </symbol>
+
+  <symbol id="icon-linkedin" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/>
+  </symbol>
+
+  <symbol id="icon-mail" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m3 6 9 7 9-7"/>
+  </symbol>
+
+  <symbol id="icon-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+    </g>
+  </symbol>
+
+  <symbol id="icon-moon" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M20.7 14.6A8.6 8.6 0 0 1 9.4 3.3a.7.7 0 0 0-.9-.9A9.9 9.9 0 1 0 21.6 15.5a.7.7 0 0 0-.9-.9Z"/>
+  </symbol>
+
+  <symbol id="icon-menu" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/>
+  </symbol>
+
+  <symbol id="icon-close" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M5 5l14 14M19 5 5 19"/>
+  </symbol>
+
+  <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+  </symbol>
+
+  <symbol id="icon-external" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5M19 5l-9 9M9 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/>
+  </symbol>
+
+</defs>
+</svg>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo" aria-label="Madawee Alabdulkreem — home">M<span>.</span>A</a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#hero" class="nav__link" data-nav>Home</a>
+      <a href="#about" class="nav__link" data-nav>About</a>
+      <a href="#projects" class="nav__link" data-nav>Projects</a>
+      <a href="#contact" class="nav__link" data-nav>Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark and light mode" aria-pressed="false">
+        <svg class="icon icon--sun" width="19" height="19"><use href="#icon-sun"/></svg>
+        <svg class="icon icon--moon" width="19" height="19"><use href="#icon-moon"/></svg>
+      </button>
+      <button id="menuToggle" class="icon-btn nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon icon--menu" width="22" height="22"><use href="#icon-menu"/></svg>
+        <svg class="icon icon--close" width="22" height="22"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#hero" class="mobile-menu__link" data-nav>Home</a>
+    <a href="#about" class="mobile-menu__link" data-nav>About</a>
+    <a href="#projects" class="mobile-menu__link" data-nav>Projects</a>
+    <a href="#contact" class="mobile-menu__link" data-nav>Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <canvas id="netCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+    <div class="hero__inner">
+
+      <div class="hero__content reveal">
+        <p class="eyebrow">AI Engineer</p>
+        <h1 class="hero__title">Madawee<br/>Alabdulkreem</h1>
+        <p class="hero__intro">
+          Senior Computer Science student specializing in Artificial Intelligence with hands-on experience in Computer 
+Vision, Natural Language Processing (NLP), and Deep Learning. Passionate about developing intelligent 
+systems, exploring Large Language Models (LLMs), and applying AI to solve real-world problems.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero__cluster" role="list" aria-label="Featured projects">
+
+        <a class="float-card float-card--1 reveal" role="listitem" href="#project-yolo" tabindex="0">
+          <span class="float-card__icon"><img src="assets/images/Lamaah_logo.png" alt="YOLO UAV Detection logo" loading="lazy"></span>
+          <span class="float-card__label">YOLO UAV Detection</span>
+        </a>
+
+        <a class="float-card float-card--2 reveal" role="listitem" href="#project-arabic" tabindex="0">
+          <span class="float-card__icon"><img src="assets/images/arabic-nlp.png" alt="Arabic NLP project logo" loading="lazy"></span>
+          <span class="float-card__label">Arabic NLP</span>
+        </a>
+
+        <a class="float-card float-card--3 reveal" role="listitem" href="#project-haik" tabindex="0">
+          <span class="float-card__icon"><img src="assets/images/haik.png" alt="Haik Platform logo" loading="lazy"></span>
+          <span class="float-card__label">Haik Platform</span>
+        </a>
+
+        <a class="float-card float-card--4 reveal" role="listitem" href="#project-medical" tabindex="0">
+          <span class="float-card__icon"><img src="assets/images/elmouk.png" alt="Elmouk Platform logo" loading="lazy"></span>
+          <span class="float-card__label">Elmouk Platform</span>
+        </a>
+
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="section-title reveal">A little about me</h2>
+
+      <div class="about__grid">
+        <p class="about__text reveal">
+          I'm Madawee Alabdulkreem, a computer science graduate focused on artificial intelligence
+          and its applications in vision and language. I enjoy the full path from research paper to working model
+          collecting and cleaning data, designing architectures, and shipping something people can actually use.
+          My recent work spans UAV object detection, Arabic NLP, and medical image analysis, and I'm always
+          looking for the next hard, interesting problem to model.
+        </p>
+
+        <div class="about__interests reveal">
+          <h3 class="about__interests-title">Areas I work in</h3>
+          <ul class="tag-list">
+            <li class="tag">Artificial Intelligence</li>
+            <li class="tag">Computer Vision</li>
+            <li class="tag">Natural Language Processing</li>
+            <li class="tag">Large Language Models</li>
+            <li class="tag">Machine Learning</li>
+            <li class="tag">Deep Learning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects">
+    <div class="section-inner">
+      <p class="eyebrow reveal">What I've Built</p>
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-lede reveal">From research prototypes to real-world AI applications.</p>
+
+      <div class="project-grid">
+
+        <article class="project-card reveal" id="project-yolo">
+          <div class="project-card__media project-card__media--drone">
+            <svg width="54" height="54"><use href="#icon-drone"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">YOLO-Based Multi-Scale Object Detection in UAV Systems</h3>
+            
+            <p class="project-card__desc">Developed a YOLO26-based UAV object detection model using PyTorch for small-object detection. Integrated attention and feature fusion to enhance feature representation. Achieved a +7.5% improvement in mAP@0.5 on VisDrone2019 dataset.</p>
+            <ul class="chip-list">
+              <li class="chip">Yolo</li><li class="chip">Computer Vision</li><li class="chip">UAV-Object Detection</li><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">visdrone dataset</li>
+            </ul>
+            <a href="https://github.com/MadaweeAlabdulkreem/Lamaah" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" id="project-arabic">
+          <div class="project-card__media project-card__media--arabic">
+            <svg width="54" height="54"><use href="#icon-arabic"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Arabic Text Classifying &amp; Summarizing</h3>
+            <p class="project-card__desc">An NLP pipeline that classifies and summarizes Arabic text, handling the morphological complexity of the language.
+            </p>
+            <ul class="chip-list">
+              <li class="chip">Python</li><li class="chip">AraBert</li><li class="chip">NLTK</li><li class="chip">Transformers</li><li class="chip">Arabic NLP</li>
+            </ul>
+            <a href="https://github.com/MadaweeAlabdulkreem/Summarizing-and-classifying-Arabic-texts" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" id="project-medical">
+          <div class="project-card__media project-card__media--medical">
+            <svg width="54" height="54"><use href="#icon-medical"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Medical Image Classification — Skin Lesion Detection</h3>
+            <p class="project-card__desc">A convolutional neural network that classifies skin lesion images to help flag cases that warrant closer clinical review.</p>
+            <ul class="chip-list">
+              <li class="chip">Python</li><li class="chip">TensorFlow</li><li class="chip">CNN</li><li class="chip">Data Augmentation</li><li class="chip">K-Fold CV</li>
+            </ul>
+            <a href="https://github.com/MadaweeAlabdulkreem/Medical-Image-Classification-Using-Convolutional-Neural-Networks-CNNs-" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-card__media project-card__media--autoencoder">
+            <svg width="54" height="54"><use href="#icon-autoencoder"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Convolutional Autoencoder for Anomaly Detection</h3>
+            <p class="project-card__desc">A convolutional autoencoder trained to reconstruct normal images, flagging anomalies through reconstruction error.</p>
+            <ul class="chip-list">
+              <li class="chip">Pytorch</li><li class="chip">image-reconstruction</li><li class="chip">convolutional-autoencoders</li><li class="chip">Unsupervised Learning</li><li class="chip">Attention Mechanisms</li>
+            </ul>
+            <a href="https://github.com/NouraAbuthnain/convolutional-autoencoder-anomaly-detection" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-card__media project-card__media--platform">
+            <svg width="54" height="54"><use href="#icon-platform"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Elmouk: Interactive Educational Platform</h3>
+            <p class="project-card__desc">An interactive educational platform that enables students to create courses, learn independently through lessons, quizzes, and competitions, with support for both Arabic and English.</p>
+            <ul class="chip-list"> 
+              <li class="chip">Agile</li> <li class="chip">Use Cases</li><li class="chip">UML</li><li class="chip">Requirements Engineering</li><li class="chip">WordPress</li>
+</ul>
+            <a href="https://github.com/MadaweeAlabdulkreem" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" id="project-haik">
+          <div class="project-card__media project-card__media--neighborhood">
+            <svg width="54" height="54"><use href="#icon-neighborhood"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Haik: Smart Neighborhood Platform</h3>
+            <p class="project-card__desc">A smart neighborhood platform that connects residents, businesses, and service providers, enabling community communication, local event discovery, and easy access to neighborhood services.</p>
+            <ul class="chip-list">
+  <li class="chip">HTML/CSS</li>
+  <li class="chip">JavaScript</li>
+  <li class="chip">Bootstrap</li>
+  <li class="chip">MongoDB</li>
+</ul>
+            <a href="https://github.com/MadaweeAlabdulkreem/Haik_WebProject" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-github"/></svg> View on GitHub
+            </a>
+          </div>
+        </article>
+        
+        <article class="project-card reveal">
+          <div class="project-card__media project-card__media--blackboard">
+            <svg width="54" height="54"><use href="#icon-blackboard"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3 class="project-card__title">Improved UI/UX of the Blackboard Platform</h3>
+            <p class="project-card__desc">Redesigned the Blackboard platform at Imam Muhammad ibn Saud Islamic University using Figma, improving course navigation, instructor communication, and overall usability through a user-centered design approach.</p>
+            <ul class="chip-list">
+  <li class="chip">Figma</li>
+  <li class="chip">UI/UX Design</li>
+  <li class="chip">Prototyping</li>
+  <li class="chip">Usability Testing</li>
+</ul>
+            <a href="https://www.figma.com/@MadaweeAlabdulkreem" class="card-link" target="_blank" rel="noopener">
+              <svg width="18" height="18"><use href="#icon-figma"/></svg> View on Figma
+            </a>
+          </div>
+        </article>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h2 class="section-title reveal">Contact</h2>
+      
+      <div class="contact-grid">
+
+        <a class="contact-card reveal" href="https://github.com/MadaweeAlabdulkreem" target="_blank" rel="noopener">
+          <span class="contact-card__icon"><svg width="26" height="26"><use href="#icon-github"/></svg></span>
+          <span class="contact-card__text">
+            <span class="contact-card__label">GitHub</span>
+            <span class="contact-card__value">MadaweeAlabdulkreem</span>
+          </span>
+          <svg class="contact-card__go" width="18" height="18"><use href="#icon-external"/></svg>
+        </a>
+
+        <a class="contact-card reveal" href="https://linkedin.com" target="_blank" rel="noopener">
+          <span class="contact-card__icon"><svg width="26" height="26"><use href="#icon-linkedin"/></svg></span>
+          <span class="contact-card__text">
+            <span class="contact-card__label">LinkedIn</span>
+            <span class="contact-card__value">Madawee Alabdulkreem · TechNation Club</span>
+          </span>
+          <svg class="contact-card__go" width="18" height="18"><use href="#icon-external"/></svg>
+        </a>
+
+        <a class="contact-card reveal" href="mailto:Madaweealabdulkreem@gmail.com">
+          <span class="contact-card__icon"><svg width="26" height="26"><use href="#icon-mail"/></svg></span>
+          <span class="contact-card__text">
+            <span class="contact-card__label">Email</span>
+            <span class="contact-card__value">Madaweealabdulkreem@gmail.com</span>
+          </span>
+          <svg class="contact-card__go" width="18" height="18"><use href="#icon-external"/></svg>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-inner footer__inner">
+    <span>© 2026 Madawee Alabdulkreem</span>
+    <span class="footer__dot">·</span>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">
+  <svg width="20" height="20"><use href="#icon-arrow-up"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
